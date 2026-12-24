@@ -528,6 +528,9 @@ static int32_t nvt_xiaomi_config_info_open(struct inode *inode, struct file *fil
 	buf[0] = 0x9C;
 	CTP_SPI_READ(ts->client, buf, 9);
 
+	/* ---set xdata index to EVENT BUF ADDR--- */
+	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
+
 	nvt_xiaomi_conf_info_fw_ver = buf[1];
 	nvt_xiaomi_conf_info_fae_id = buf[2];
 	nvt_xiaomi_conf_info_reservation = (((uint64_t)buf[3] << 40) | ((uint64_t)buf[4] << 32) | ((uint64_t)buf[5] << 24) | ((uint64_t)buf[6] << 16) | ((uint64_t)buf[7] << 8) | (uint64_t)buf[8]);
